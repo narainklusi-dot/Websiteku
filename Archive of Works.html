@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archive of Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F3EF; --ink:#1A1C20; --mute:#6B6F76; --rule:#D6D8D2; --accent:#2C3FD1;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#15171B;--ink:#E7E8E3;--mute:#8E929A;--rule:#2B2E34;--accent:#8C9BFF;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#15171B;--ink:#E7E8E3;--mute:#8E929A;--rule:#2B2E34;--accent:#8C9BFF;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.ui{font-family:var(--sans);font-size:.84rem;line-height:1.4}
+.mute{color:var(--mute)}
+
+.shell{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);column-gap:clamp(2rem,6vw,6rem);max-width:78rem;margin:0 auto;padding:clamp(1.5rem,4vw,3.5rem) clamp(1.25rem,4vw,3rem) 6rem}
+.side{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 2.5rem);display:flex;flex-direction:column;gap:2rem}
+
+.brand{display:flex;gap:.75rem;align-items:flex-start}
+.mark{flex:none;width:.9rem;height:.9rem;margin-top:.55rem;border-radius:50%;background:var(--accent)}
+.brand h1{margin:0;font-weight:400;font-size:1.6rem;line-height:1.15;letter-spacing:-.01em}
+.brand p{margin:.6rem 0 0;color:var(--mute);font-size:.95rem;line-height:1.5;max-width:22ch}
+
+.search{width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:.5rem 0;border-radius:0}
+.search::placeholder{color:var(--mute)}
+.search:focus{outline:none;border-color:var(--ink)}
+.filters{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.filters button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:.3rem 0;color:var(--mute);font-family:var(--sans);font-size:.88rem}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{color:var(--ink);font-weight:500}
+.filters button[aria-pressed="true"]::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--accent);margin:.45rem .6rem 0 0;flex:none}
+.filters button span:first-of-type{flex:1}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* index */
+.index-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:.9rem;border-bottom:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 6.5rem;column-gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.row .yr{font-family:var(--sans);font-size:.84rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.row h2{margin:0;font-weight:400;font-size:1.65rem;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.row h2 a{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .25s ease}
+.row:hover h2 a,.row h2 a:focus-visible{background-size:100% 1px}
+.row p{margin:.45rem 0 0;color:var(--mute);max-width:46ch;font-size:1rem;line-height:1.5}
+.row .meta{text-align:right}
+.empty{padding:3rem 0;color:var(--mute)}
+
+/* reader */
+.back{display:inline-block;margin-bottom:2rem}
+.back:hover{color:var(--accent)}
+.facts{display:grid;gap:1rem;margin:0}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0 0 .1rem}
+.reader{max-width:36rem}
+.reader h1{margin:0 0 .6rem;font-weight:300;font-size:clamp(2.4rem,5.5vw,3.9rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.reader .dek{margin:0 0 3rem;color:var(--mute);font-style:italic;font-size:1.2rem;line-height:1.45}
+.prose p{margin:0 0 1.15em;hyphens:auto;font-size:1.15rem;line-height:1.72}
+.prose p:first-child::first-letter{float:left;font-size:4.3em;line-height:.8;padding:.08em .1em 0 0;color:var(--accent);font-weight:300}
+.prose.verse p{white-space:pre-line;line-height:1.7}
+.prose.verse p:first-child::first-letter{all:unset}
+.end{margin:3rem 0;width:.9rem;height:.9rem;border-radius:50%;background:var(--accent)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;border-top:1px solid var(--rule);padding-top:1.25rem;max-width:36rem}
+.pager a{display:block}
+.pager a:last-child{text-align:right}
+.pager b{display:block;font-weight:400;font-size:1.2rem;line-height:1.3;margin-top:.15rem}
+.pager a:hover b{color:var(--accent)}
+
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;margin-bottom:2.5rem;gap:1.25rem}
+  .filters{flex-direction:row;flex-wrap:wrap;gap:.25rem 1.1rem}
+  .filters button{width:auto;gap:.35rem}
+  .filters button[aria-pressed="true"]::before{display:none}
+  .filters button[aria-pressed="true"]{border-bottom:1px solid var(--accent)}
+  .row{grid-template-columns:3.2rem minmax(0,1fr);row-gap:.4rem}
+  .row .meta{display:none}
+  .row h2{font-size:1.45rem}
+  .facts{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:2rem;margin-bottom:2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+
+<script>
+/* ---------- EDIT YOUR WORKS HERE ----------
+   id: lowercase letters, digits, hyphens only (used in the link)
+   type: Essay | Fiction | Poem | Note   (add your own, filters update automatically)
+   body: paragraphs separated by a blank line. For poems, line breaks are kept. */
+const SITE = {
+  name: "Your Name",
+  bio: "Essays, fiction and small notes, collected in one place."
+};
+
+const WORKS = [
+  { id:"the-long-way-home", title:"The Long Way Home", type:"Essay", date:"2026-09-14",
+    dek:"On taking the slower route and what it keeps for us.",
+    body:`Every evening I could take the highway, and every evening I choose the river road instead. It adds eleven minutes. I have never once regretted them.
+
+The highway is built to remove the in-between. The river road is made entirely of it: a bakery closing up, a man hosing down his front step, the light going copper on the water for exactly as long as it takes to cross the old bridge.
+
+I used to think efficiency was a kind of kindness to my future self. Now I suspect it is a loan, and the interest is paid in days that all feel the same.
+
+So I keep the eleven minutes. They are the only part of the day that belongs to no one.` },
+  { id:"salt-and-paper", title:"Salt and Paper", type:"Fiction", date:"2026-06-02",
+    dek:"A short story about a letter that arrives forty years late.",
+    body:`The letter had been wet at some point, and dried, and wet again, so that the envelope had the texture of a leaf. Marta held it by the edges as though it might still be deciding whether to dissolve.
+
+It was addressed in her mother’s handwriting to a house that no longer existed, in a town that had since changed its name. Someone, somewhere, had decided it was worth forwarding anyway.
+
+She did not open it that night. She set it on the windowsill beside the basil and let it be the most interesting thing in the room.
+
+In the morning the salt had risen to the surface in a pale bloom, and she understood that the sea had read it first.` },
+  { id:"small-hours", title:"Small Hours", type:"Poem", date:"2026-04-21",
+    dek:"",
+    body:`The kettle ticks as it cools.
+Somewhere a neighbour’s window
+keeps its one yellow square.
+
+I am not waiting for anything.
+I am only awake,
+the way a field is awake
+
+after the harvest, before the frost,
+holding the shape
+of what was there.` },
+  { id:"on-keeping-notebooks", title:"On Keeping Notebooks", type:"Essay", date:"2026-02-08",
+    dek:"Why I stopped trying to write well in them.",
+    body:`For years my notebooks were performances. I wrote as if a biographer were waiting behind the next page, and so I wrote almost nothing true.
+
+The change came by accident: a cheap pad, a bad pen, a train delay. I wrote down what the woman across from me was eating, and how the station clock was four minutes wrong, and it was the first page in years I wanted to reread.
+
+A notebook is not a book. It is a place to be a witness rather than an author, and the difference is mostly permission.` },
+  { id:"three-observations", title:"Three Observations", type:"Note", date:"2025-11-30",
+    dek:"",
+    body:`Rain sounds louder when you have nowhere to be.
+
+A good sentence is one you can say aloud without running out of breath.
+
+Most of what we call taste is just repeated exposure, forgiven.` },
+  { id:"the-lighthouse-keepers-ledger", title:"The Lighthouse Keeper’s Ledger", type:"Fiction", date:"2025-05-17",
+    dek:"Forty-one entries, one of them false.",
+    body:`The ledger recorded wind, visibility and the passing of ships, in a hand so even it might have been printed. Only a careful reader would notice that on the ninth of March, the keeper wrote nothing but the word calm, and underlined it twice.
+
+Nothing about that day was calm. The harbour log, kept thirty miles away, describes a gale that took two boats and a pier.
+
+I have read the entry perhaps a hundred times. I no longer think it is a lie. I think it is the only honest thing he wrote: a wish, set down in ink, where a wish could do no harm.` }
+];
+/* ------------------------------------------ */
+
+const app = document.getElementById("app");
+const state = { type:"All", q:"" };
+const fmt = d => new Intl.DateTimeFormat("en",{month:"long",day:"numeric",year:"numeric"}).format(new Date(d+"T00:00:00"));
+const words = w => w.body.trim().split(/\s+/).length;
+const mins = w => Math.max(1, Math.round(words(w)/220));
+const sorted = [...WORKS].sort((a,b)=> b.date.localeCompare(a.date));
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const excerpt = w => w.dek || esc(w.body.split(/\n\n/)[0].split("\n")[0]).slice(0,110)+"…";
+
+function side(){
+  const types = ["All", ...new Set(sorted.map(w=>w.type))];
+  return `<aside class="side">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>
+      <div><h1>${esc(SITE.name)}</h1><p>${esc(SITE.bio)}</p></div></div>
+    <input class="search ui" type="search" placeholder="Search titles and text" aria-label="Search works" value="${esc(state.q)}">
+    <ul class="filters" aria-label="Filter by type">
+      ${types.map(t=>`<li><button type="button" data-type="${esc(t)}" aria-pressed="${state.type===t}"><span>${esc(t)}</span><span class="mute">${t==="All"?sorted.length:sorted.filter(w=>w.type===t).length}</span></button></li>`).join("")}
+    </ul></aside>`;
+}
+
+function listHTML(){
+  const q = state.q.trim().toLowerCase();
+  const items = sorted.filter(w => (state.type==="All"||w.type===state.type) &&
+    (!q || (w.title+" "+w.body).toLowerCase().includes(q)));
+  let last = "";
+  const rows = items.map(w=>{
+    const y = w.date.slice(0,4), showY = y!==last; last = y;
+    return `<article class="row"><span class="yr">${showY?y:""}</span>
+      <div><h2><a href="#${w.id}">${esc(w.title)}</a></h2><p>${w.dek?esc(w.dek):excerpt(w)}</p></div>
+      <span class="meta ui mute">${esc(w.type)}<br>${words(w)} words</span></article>`;
+  }).join("");
+  return `<div class="index-head ui"><span>${items.length} ${items.length===1?"work":"works"}</span><span class="mute">Newest first</span></div>
+    ${rows || `<p class="empty">Nothing matches. Clear the search or choose another type.</p>`}`;
+}
+
+function home(){
+  app.innerHTML = side() + `<main id="list">${listHTML()}</main>`;
+  document.title = SITE.name + " · Archive";
+  const list = document.getElementById("list");
+  app.querySelectorAll("[data-type]").forEach(b => b.onclick = () => {
+    state.type = b.dataset.type;
+    app.querySelectorAll("[data-type]").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    list.innerHTML = listHTML();
+  });
+  app.querySelector(".search").oninput = e => { state.q = e.target.value; list.innerHTML = listHTML(); };
+}
+
+function read(w){
+  const i = sorted.indexOf(w), newer = sorted[i-1], older = sorted[i+1];
+  const verse = w.type==="Poem";
+  const paras = w.body.trim().split(/\n\n/).map(p=>`<p>${esc(p)}</p>`).join("");
+  app.innerHTML = `<aside class="side"><div>
+      <a class="back ui" href="#" id="back">Back to all works</a>
+      <dl class="facts ui">
+        <div><dt>Type</dt><dd>${esc(w.type)}</dd></div>
+        <div><dt>Written</dt><dd>${fmt(w.date)}</dd></div>
+        <div><dt>Length</dt><dd>${words(w)} words, ${mins(w)} min</dd></div>
+      </dl></div></aside>
+    <main><article class="reader">
+      <h1>${esc(w.title)}</h1>
+      ${w.dek?`<p class="dek">${esc(w.dek)}</p>`:`<div style="height:2.5rem"></div>`}
+      <div class="prose${verse?" verse":""}">${paras}</div>
+      <div class="end" aria-hidden="true"></div>
+    </article>
+    <nav class="pager ui" aria-label="More works">
+      ${newer?`<a href="#${newer.id}"><span class="mute">Newer</span><b>${esc(newer.title)}</b></a>`:"<span></span>"}
+      ${older?`<a href="#${older.id}"><span class="mute">Older</span><b>${esc(older.title)}</b></a>`:"<span></span>"}
+    </nav></main>`;
+  document.title = w.title + " · " + SITE.name;
+}
+
+function route(){
+  const w = sorted.find(x => x.id === location.hash.slice(1));
+  w ? read(w) : home();
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
